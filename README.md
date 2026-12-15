@@ -1,70 +1,90 @@
-LEVEL21 Static Website
+# LEVEL21 — Static Website
 
 Built using React, TypeScript, and Vite, with a focus on keeping the design interactive, clean, and easy to navigate.
 
-Getting Started
+## Getting Started
 
-If you'd like to run the project on your own machine, follow these steps.
+Want to run the project on your own machine? Here's how.
 
-Requirements
+### Requirements
 
-Node.js
+Make sure you have the following installed:
 
-npm
+- [Node.js](https://nodejs.org/)
+- npm (comes with Node.js)
 
-Installation
+### Installation
 
-Clone the repository:
+**1. Clone the repository**
 
+```bash
 git clone https://github.com/MIKASIA04/level21-portfolio.git
+```
 
-Move into the project folder:
+**2. Move into the project folder**
 
+```bash
 cd level21-portfolio
+```
 
-Install the dependencies:
+**3. Install the dependencies**
 
+```bash
 npm install
+```
 
-Start the development server:
+**4. Start the development server**
 
+```bash
 npm run dev
+```
 
-Vite will provide a local URL in the terminal. Open that URL in your browser to view the website. By default, it's usually:
+Vite will display a local URL in your terminal. Open it in your browser to view the website.
+
+Usually, the URL is:
 
 http://localhost:5173/
 
-Built With
+## Built With
 
-React
+- React
+- TypeScript
+- Vite
+- CSS
 
-TypeScript
+## Project Structure
 
-Vite
+```text
+level21-portfolio/
+├── src/
+│   ├── components/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── styles.css
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
-CSS
-
-Project Structure
-
-src/
-├── components/    # Reusable components
-├── data/          # Portfolio content
-├── hooks/         # Custom hooks
-├── pages/         # Website pages
-├── App.tsx
-├── main.tsx
-└── styles.css
-
-Building for Production
+## Building for Production
 
 To create a production build, run:
 
+```bash
 npm run build
+```
 
-The generated files will be available in the dist folder.
+The generated files will be available in the `dist` folder.
 
-Repository
+## Repository
 
-GitHub – LEVEL21 Portfolio
+[GitHub — LEVEL21 Portfolio](https://github.com/MIKASIA04/level21-portfolio)
+
+---
 
 Made by Mikasi.
