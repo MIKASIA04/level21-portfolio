@@ -105,7 +105,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="hero-stage-card">
             <ConstellationCanvas />
             <div className="stage-card-topbar">
-              <span>[ LEVEL21 LAB ]</span>
+              <span>[ LEVEL21 ]</span>
               <span>FEARLESS BY DESIGN</span>
             </div>
 

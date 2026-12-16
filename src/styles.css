@@ -595,6 +595,11 @@ button:focus-visible {
   .cover-svg .bulb-float-inner.is-lit,
   .plane-svg,
   .weblab-svg,
+  .search-svg .clock-hand,
+  .wa-node-dot,
+  .wa-connector,
+  .wa-green-badge,
+  .wa-badge-pill,
   .modal-panel,
   [data-reveal] {
     animation: none !important;
@@ -2219,5 +2224,341 @@ button:focus-visible {
   .watermark-row {
     font-size: 2.1rem;
     bottom: 62px;
+  }
+}
+
+/* =========================================
+   LEVEL21 CLOCK AND CONNECTION ANIMATIONS
+========================================= */
+
+.search-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.search-svg .clock-hand {
+  transform-box: view-box;
+  transform-origin: 230px 238px;
+}
+
+.search-svg .clock-hour-hand {
+  animation: level21-clock-turn 360s linear infinite;
+}
+
+.search-svg .clock-minute-hand {
+  animation: level21-clock-turn 30s linear infinite;
+}
+
+@keyframes level21-clock-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wa-badge-pill {
+  animation: level21-badge-float 3.5s ease-in-out infinite;
+}
+
+.wa-node-dot {
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  animation: level21-node-pulse 1.8s ease-out infinite;
+}
+
+.wa-connector {
+  background: linear-gradient(
+    90deg,
+    var(--ink) 0%,
+    var(--wa-green) 50%,
+    var(--ink) 100%
+  );
+  background-size: 200% 100%;
+  animation: level21-signal-flow 1.8s linear infinite;
+}
+
+.wa-green-badge {
+  animation: level21-wa-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes level21-node-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@keyframes level21-signal-flow {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes level21-wa-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes level21-badge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-svg .clock-hand,
+  .wa-node-dot,
+  .wa-connector,
+  .wa-green-badge,
+  .wa-badge-pill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   LEVEL21 CHARACTER MOTION
+   Original SVG artwork remains unchanged
+========================================= */
+
+.thesis-svg .thesis-character {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: translate, rotate;
+}
+
+/* Wizard: gentle side-to-side sway */
+.thesis-svg .thesis-character-wizard {
+  animation: thesis-wizard-sway 4s ease-in-out infinite;
+}
+
+@keyframes thesis-wizard-sway {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  25% { rotate: 1.4deg; translate: 0 -2px; }
+  75% { rotate: -1.4deg; translate: 0 -2px; }
+}
+
+/* Knight: gentle floating movement */
+.thesis-svg .thesis-character-knight {
+  animation: thesis-knight-float 3s ease-in-out infinite;
+  animation-delay: -1s;
+}
+
+@keyframes thesis-knight-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* Cyclops: more visible walking bounce */
+.thesis-svg .thesis-character-cyclops {
+  animation: thesis-cyclops-bounce 1.8s ease-in-out infinite;
+  animation-delay: -0.5s;
+}
+
+@keyframes thesis-cyclops-bounce {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -7px; rotate: -1deg; }
+  50% { translate: 0 0; rotate: 0deg; }
+  75% { translate: 0 -4px; rotate: 1deg; }
+}
+
+/* Slightly stronger motion when hovering over the illustration */
+.thesis-art-frame:hover .thesis-character-wizard {
+  animation-duration: 2.8s;
+}
+
+.thesis-art-frame:hover .thesis-character-knight {
+  animation-duration: 2s;
+}
+
+.thesis-art-frame:hover .thesis-character-cyclops {
+  animation-duration: 1.2s;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .thesis-svg .thesis-character {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+    will-change: auto;
+  }
+}
+/* =========================================
+   LEVEL21 THINKING CHARACTER MOTION
+   Original illustration remains unchanged
+========================================= */
+
+.os-svg {
+  transform-origin: 50% 90%;
+  animation: level21-thinking-float 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.06));
+  will-change: transform;
+}
+
+@keyframes level21-thinking-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-0.5deg);
+  }
+}
+
+.os-svg:hover {
+  animation-duration: 2.8s;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-svg {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
+/* =========================================
+   LEVEL21 ARCHITECTURE EFFECTS
+   Original illustration artwork preserved
+========================================= */
+
+/* Character gently sways */
+.arch-svg .arch-character-motion {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: arch-character-sway 3.8s ease-in-out infinite;
+}
+
+@keyframes arch-character-sway {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  50% { rotate: 1deg; translate: 0 -3px; }
+}
+
+/* Pencil block floats and tilts */
+.arch-svg .arch-pencil-block {
+  animation: none !important;
+}
+
+/* Lightbulb block gets a soft visible glow */
+.arch-svg .arch-lightbulb-block {
+  animation: arch-bulb-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes arch-bulb-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 rgba(255, 218, 110, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 218, 110, 0.75));
+  }
+}
+
+/* Speech bubble block gently floats */
+.arch-svg .arch-speech-block {
+  animation: arch-speech-float 3.2s ease-in-out infinite;
+  animation-delay: -1.2s;
+}
+
+@keyframes arch-speech-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+/* Three dots light up in sequence */
+.arch-svg .arch-dot {
+  animation: arch-dot-pulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.arch-svg .arch-dot-two {
+  animation-delay: 0.25s;
+}
+
+.arch-svg .arch-dot-three {
+  animation-delay: 0.5s;
+}
+
+@keyframes arch-dot-pulse {
+  0%, 100% { opacity: 0.55; scale: 1; }
+  50% { opacity: 1; scale: 1.55; }
+}
+
+/* Hover gives the illustration a little extra life */
+.arch-svg:hover .arch-character-motion {
+  animation-duration: 2.6s;
+}
+
+
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .arch-svg .arch-character-motion,
+  .arch-svg .arch-pencil-block,
+  .arch-svg .arch-lightbulb-block,
+  .arch-svg .arch-speech-block,
+  .arch-svg .arch-dot {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+    filter: none !important;
+  }
+}
+/* Reach puzzle illustration: subtle motion without changing the artwork */
+.reach-svg .reach-left-character {
+  animation: reach-character-float 4.8s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.reach-svg .reach-right-character {
+  animation: reach-character-sway 5.2s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.reach-svg .reach-floating-white {
+  animation: reach-piece-float 4.2s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.reach-svg .reach-floating-outline {
+  animation: reach-piece-float 4.8s ease-in-out infinite reverse;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.reach-svg .reach-middle-piece {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.35));
+  animation: reach-piece-glow 3.6s ease-in-out infinite;
+}
+
+.reach-svg .reach-bottom-piece {
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes reach-character-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+@keyframes reach-character-sway {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+
+@keyframes reach-piece-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+@keyframes reach-piece-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.86; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reach-svg .reach-left-character,
+  .reach-svg .reach-right-character,
+  .reach-svg .reach-floating-white,
+  .reach-svg .reach-floating-outline,
+  .reach-svg .reach-middle-piece {
+    animation: none !important;
   }
 }

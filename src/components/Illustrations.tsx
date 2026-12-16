@@ -166,7 +166,7 @@ export const ThesisIllustration: React.FC = () => (
     <ellipse cx="315" cy="350" rx="250" ry="20" fill="url(#floorShadow2)" />
 
     {/* Character 1: Wizard hat + sunglasses + sun/star-tipped staff */}
-    <g transform="translate(105, 118)">
+    <g className="thesis-character thesis-character-wizard" transform="translate(105, 118)">
       {/* Staff */}
       <line x1="-38" y1="-34" x2="-18" y2="230" stroke={INK} strokeWidth="4" strokeLinecap="round" />
       <circle cx="-39" cy="-42" r="14" fill={CREAM} stroke={INK} strokeWidth="2.4" />
@@ -187,7 +187,7 @@ export const ThesisIllustration: React.FC = () => (
     </g>
 
     {/* Character 2: Headband + tan sword and shield */}
-    <g transform="translate(245, 134)">
+    <g className="thesis-character thesis-character-knight" transform="translate(245, 134)">
       {/* Head + headband */}
       <circle cx="8" cy="24" r="22" fill={WHITE} stroke={INK} strokeWidth="2.2" />
       <rect x="-14" y="10" width="44" height="9" rx="3" fill={CREAM} stroke={INK} strokeWidth="2" />
@@ -210,7 +210,7 @@ export const ThesisIllustration: React.FC = () => (
     </g>
 
     {/* Character 3: Running figure with giant arched tan cyclops-eye helmet */}
-    <g transform="translate(435, 110)">
+    <g className="thesis-character thesis-character-cyclops" transform="translate(435, 110)">
       {/* Giant arched helmet */}
       <path d="M -52 72 C -54 -22, 54 -22, 52 72 L 38 112 L -38 112 Z" fill={CREAM} stroke={INK} strokeWidth="2.6" />
       {/* Giant Cyclops Eye */}
@@ -289,7 +289,7 @@ export const ArchitectureIllustration: React.FC<{ activeBlock?: number; onSelect
     <ellipse cx="220" cy="432" rx="180" ry="18" fill="url(#floorShadow4)" />
 
     {/* Bottom Solid Black Block with white 3-dot speech bubble */}
-    <g onClick={() => onSelectBlock?.(2)} style={{ cursor: onSelectBlock ? 'pointer' : 'default' }}>
+    <g className="arch-speech-block" onClick={() => onSelectBlock?.(2)} style={{ cursor: onSelectBlock ? 'pointer' : 'default' }}>
       <rect
         x="185"
         y="302"
@@ -301,13 +301,13 @@ export const ArchitectureIllustration: React.FC<{ activeBlock?: number; onSelect
         strokeWidth="3"
       />
       <path d="M 218 338 H 268 A 10 10 0 0 1 278 348 V 374 A 10 10 0 0 1 268 384 H 242 L 228 398 V 384 H 218 A 10 10 0 0 1 208 374 V 348 A 10 10 0 0 1 218 338 Z" fill={WHITE} />
-      <circle cx="228" cy="361" r="4" fill={INK} />
-      <circle cx="243" cy="361" r="4" fill={INK} />
-      <circle cx="258" cy="361" r="4" fill={INK} />
+      <circle className="arch-dot arch-dot-one" cx="228" cy="361" r="4" fill={INK} />
+      <circle className="arch-dot arch-dot-two" cx="243" cy="361" r="4" fill={INK} />
+      <circle className="arch-dot arch-dot-three" cx="258" cy="361" r="4" fill={INK} />
     </g>
 
     {/* Middle Cream Block with black lightbulb */}
-    <g onClick={() => onSelectBlock?.(1)} style={{ cursor: onSelectBlock ? 'pointer' : 'default' }}>
+    <g className="arch-lightbulb-block" onClick={() => onSelectBlock?.(1)} style={{ cursor: onSelectBlock ? 'pointer' : 'default' }}>
       <rect
         x="196"
         y="176"
@@ -329,7 +329,7 @@ export const ArchitectureIllustration: React.FC<{ activeBlock?: number; onSelect
     </g>
 
     {/* Top Cream Block with black diagonal pencil */}
-    <g transform="rotate(-6 260 110)" onClick={() => onSelectBlock?.(0)} style={{ cursor: onSelectBlock ? 'pointer' : 'default' }}>
+    <g className="arch-pencil-block" onClick={() => onSelectBlock?.(0)} style={{ cursor: onSelectBlock ? 'pointer' : 'default' }}>
       <rect
         x="206"
         y="48"
@@ -348,7 +348,7 @@ export const ArchitectureIllustration: React.FC<{ activeBlock?: number; onSelect
     </g>
 
     {/* Character in cream sweater & textured black pants */}
-    <g transform="translate(110, 148)">
+    <g className="arch-character-motion" transform="translate(110, 148)">
       {/* Head */}
       <path d="M 12 20 C 12 0, 50 0, 50 20 C 50 40, 40 50, 28 50 C 16 50, 12 38, 12 20 Z" fill={WHITE} stroke={INK} strokeWidth="2.2" />
       <path d="M 10 20 C 8 2, 46 -4, 48 16 C 36 8, 22 10, 10 20 Z" fill={INK} />
@@ -460,26 +460,26 @@ export const PaperAirplaneIllustration: React.FC<{ mirrored?: boolean }> = ({ mi
 export const ReachPuzzleIllustration: React.FC = () => (
   <svg viewBox="0 0 540 440" className="l21-svg reach-svg" aria-label="Two characters assembling giant puzzle pieces">
     {/* Bottom solid black puzzle piece */}
-    <path
+    <path className="reach-bottom-piece"
       d="M 120 280 H 180 A 22 22 0 0 1 224 280 H 280 V 326 A 22 22 0 0 1 280 370 V 420 H 120 Z"
       fill={INK}
     />
     {/* Middle light gray white-outlined puzzle piece */}
-    <path
+    <path className="reach-middle-piece"
       d="M 120 140 H 280 V 188 A 22 22 0 0 1 280 232 V 280 H 224 A 22 22 0 0 0 180 280 H 120 Z"
       fill="#D4D4D4"
       stroke={WHITE}
       strokeWidth="2.5"
     />
     {/* Bright white tilted puzzle piece */}
-    <g transform="translate(335, 118) rotate(22)">
+    <g className="reach-floating-white" transform="translate(305, 155) rotate(22)">
       <path
         d="M -70 -65 H 70 V 65 H 22 A 22 22 0 0 1 -22 65 H -70 V 22 A 22 22 0 0 0 -70 -22 Z"
         fill={WHITE}
       />
     </g>
     {/* Black-outlined floating puzzle piece */}
-    <g transform="translate(382, 275) rotate(6)">
+    <g className="reach-floating-outline" transform="translate(382, 275) rotate(6)">
       <path
         d="M -68 -60 H 68 V 60 H -68 V 22 A 22 22 0 0 0 -68 -22 Z"
         fill={BG}
@@ -489,7 +489,7 @@ export const ReachPuzzleIllustration: React.FC = () => (
     </g>
 
     {/* Kneeling curly-haired character on top of middle piece */}
-    <g transform="translate(205, 58)">
+    <g className="reach-left-character" transform="translate(205, 58)">
       <path d="M -22 -12 C -34 -30, -10 -48, 12 -40 C 32 -44, 42 -20, 26 -4 C 12 4, -12 4, -22 -12 Z" fill={INK} />
       <circle cx="8" cy="-12" r="18" fill={WHITE} stroke={INK} strokeWidth="2.2" />
       <circle cx="14" cy="-14" r="2" fill={INK} />
@@ -508,7 +508,7 @@ export const ReachPuzzleIllustration: React.FC = () => (
     </g>
 
     {/* Standing character on the right slotting black-outlined piece */}
-    <g transform="translate(442, 164)">
+    <g className="reach-right-character" transform="translate(442, 164)">
       <path d="M -32 0 C -34 -24, 6 -30, 18 -10 C 12 -4, -12 -2, -32 0 Z" fill={INK} />
       <circle cx="-12" cy="8" r="18" fill={WHITE} stroke={INK} strokeWidth="2.2" />
       <circle cx="-19" cy="10" r="2" fill={INK} />
@@ -528,7 +528,7 @@ export const ReachPuzzleIllustration: React.FC = () => (
 
 /** Slide 8: Reclining character on giant cream analog clock face */
 export const SearchClockIllustration: React.FC = () => (
-  <svg viewBox="0 0 460 320" className="l21-svg search-svg" aria-label="Character reclining on giant cream clock face">
+  <svg viewBox="0 0 460 400" className="l21-svg search-svg" aria-label="Character reclining on giant cream clock face">
     <defs>
       <radialGradient id="clockShadow" cx="50%" cy="60%" r="50%">
         <stop offset="0%" stopColor="#777777" stopOpacity="0.45" />
@@ -549,8 +549,12 @@ export const SearchClockIllustration: React.FC = () => (
       return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth="3.2" strokeLinecap="round" />;
     })}
     {/* Clock hands */}
-    <line x1="230" y1="238" x2="148" y2="178" stroke={INK} strokeWidth="6" strokeLinecap="round" />
-    <line x1="230" y1="238" x2="328" y2="196" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+    <g className="clock-hand clock-hour-hand">
+      <line x1="230" y1="238" x2="148" y2="178" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+    </g>
+    <g className="clock-hand clock-minute-hand">
+      <line x1="230" y1="238" x2="328" y2="196" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+    </g>
     <circle cx="230" cy="238" r="8" fill={INK} />
 
     {/* Reclining curly-haired character */}
